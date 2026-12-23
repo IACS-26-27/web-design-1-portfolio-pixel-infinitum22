@@ -262,3 +262,211 @@ body {
     }
 
 }
+
+/* =========================================
+   THE SUN
+========================================= */
+
+.sun-container {
+    position: absolute;
+
+    width: clamp(190px, 24vw, 310px);
+    aspect-ratio: 1 / 1;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    z-index: 5;
+    
+    top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+}
+
+/* =========================================
+   SOLAR CORONA
+========================================= */
+
+.sun-corona {
+    position: absolute;
+
+    width: 145%;
+    height: 145%;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(255, 170, 45, 0.20) 30%,
+            rgba(255, 115, 20, 0.12) 48%,
+            rgba(255, 90, 15, 0.05) 60%,
+            transparent 72%
+        );
+
+    filter: blur(18px);
+
+    animation: coronaPulse 7s ease-in-out infinite alternate;
+}
+
+/* =========================================
+   SUN GLOW
+========================================= */
+
+.sun-core {
+    position: relative;
+
+    width: 100%;
+    height: 100%;
+
+    border-radius: 50%;
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            circle at 35% 30%,
+            #fff5c2 0%,
+            #ffd66b 12%,
+            #ff9e27 38%,
+            #e85b13 68%,
+            #8f270e 100%
+        );
+
+    box-shadow:
+        0 0 25px rgba(255, 174, 54, 0.65),
+        0 0 65px rgba(255, 111, 25, 0.35),
+        0 0 130px rgba(255, 82, 15, 0.16),
+        inset -18px -12px 35px rgba(80, 12, 0, 0.55),
+        inset 10px 8px 25px rgba(255, 240, 170, 0.5);
+}
+
+/* =========================================
+   SOLAR SURFACE TEXTURE
+========================================= */
+
+.sun-surface {
+    position: absolute;
+    inset: 0;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            ellipse at 28% 35%,
+            rgba(255, 245, 190, 0.8) 0%,
+            transparent 13%
+        ),
+
+        radial-gradient(
+            ellipse at 65% 25%,
+            rgba(255, 205, 90, 0.75) 0%,
+            transparent 19%
+        ),
+
+        radial-gradient(
+            ellipse at 45% 65%,
+            rgba(255, 100, 15, 0.8) 0%,
+            transparent 23%
+        ),
+
+        radial-gradient(
+            ellipse at 75% 75%,
+            rgba(255, 210, 95, 0.65) 0%,
+            transparent 17%
+        ),
+
+        radial-gradient(
+            ellipse at 20% 80%,
+            rgba(190, 55, 10, 0.55) 0%,
+            transparent 22%
+        );
+
+    mix-blend-mode: screen;
+
+    animation: solarSurface 35s linear infinite;
+}
+
+/* =========================================
+   PORTFOLIO TITLE ON THE SUN
+========================================= */
+
+.sun-label {
+    position: absolute;
+    inset: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    z-index: 3;
+
+    padding: 15px;
+}
+
+.sun-label h1 {
+    color: #fff9e9;
+
+    font-size: clamp(0.9rem, 2vw, 1.45rem);
+    font-weight: 500;
+
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+
+    text-shadow:
+        0 2px 8px rgba(75, 20, 0, 0.85),
+        0 0 15px rgba(255, 235, 170, 0.45);
+}
+
+.sun-label p {
+    margin-top: 9px;
+
+    color: rgba(255, 239, 205, 0.9);
+
+    font-size: clamp(0.45rem, 0.8vw, 0.65rem);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+
+    text-shadow: 0 2px 5px rgba(75, 20, 0, 0.9);
+}
+
+/* =========================================
+   SUN ANIMATIONS
+========================================= */
+
+@keyframes coronaPulse {
+    from {
+        opacity: 0.65;
+        transform: scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1.04);
+    }
+}
+
+@keyframes solarSurface {
+    from {
+        transform: rotate(0deg) scale(1.05);
+    }
+
+    to {
+        transform: rotate(360deg) scale(1.05);
+    }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .sun-corona,
+    .sun-surface {
+        animation: none;
+    }
+}
